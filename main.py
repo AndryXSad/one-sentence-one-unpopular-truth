@@ -15,6 +15,8 @@ TRUTH = "Nobody is too busy to reply; they just decided you are not worth the th
 
 
 def main() -> int:
+    if not 1 <= len(TRUTH) <= 200 or TRUTH.count(".") != 1:
+        raise ValueError("entry must be one sentence of 1-200 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
